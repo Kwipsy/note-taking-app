@@ -7,9 +7,6 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `run_test`
+// These functions are ignored because they are not marked as `pub`: `add_block`, `add_edge`, `open_db`, `run_schema_demo`
 
-String greet({required String name}) =>
-    RustLib.instance.api.crateApiSimpleGreet(name: name);
-
-String testDatabase() => RustLib.instance.api.crateApiSimpleTestDatabase();
+String schemaDemo() => RustLib.instance.api.crateApiSimpleSchemaDemo();

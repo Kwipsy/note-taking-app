@@ -1,0 +1,14 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Generate bridge",
+            "type": "shell",
+            "command": "flutter_rust_bridge_codegen generate",
+            "options": {
+                "cwd": "${workspaceFolder}/my_app"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
