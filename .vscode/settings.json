@@ -1,0 +1,5 @@
+{
+    "rust-analyzer.linkedProjects": [
+        "my_app/rust/Cargo.toml"
+    ]
+}
