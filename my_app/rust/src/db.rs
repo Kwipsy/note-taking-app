@@ -1,3 +1,5 @@
+use rusqlite::Connection;
+
 pub fn open_db() -> rusqlite::Result<Connection> {
     let conn = Connection::open("notes.db")?;
 
