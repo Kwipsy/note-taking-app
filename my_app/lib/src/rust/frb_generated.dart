@@ -3,7 +3,7 @@
 
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
-import 'api/simple.dart';
+import 'api/blocks.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -69,7 +69,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -1367662324;
+  int get rustContentHash => 1995751012;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -81,24 +81,20 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 }
 
 abstract class RustLibApi extends BaseApi {
-  Future<PlatformInt64> crateApiSimpleCreateBlock({
+  Future<PlatformInt64> crateApiBlocksCreateBlock({
     PlatformInt64? parentId,
     required String blockType,
     required String content,
     required PlatformInt64 position,
   });
 
-  Future<void> crateApiSimpleDeleteBlock({required PlatformInt64 id});
+  Future<void> crateApiBlocksDeleteBlock({required PlatformInt64 id});
 
   Future<void> crateApiSimpleInitApp();
 
-  Future<List<Block>> crateApiSimpleListChildren({PlatformInt64? parentId});
+  Future<List<Block>> crateApiBlocksListChildren({PlatformInt64? parentId});
 
-  String crateApiSimpleRawMaterialsDemo();
-
-  String crateApiSimpleSchemaDemo();
-
-  Future<void> crateApiSimpleUpdateBlock({
+  Future<void> crateApiBlocksUpdateBlock({
     required PlatformInt64 id,
     required String content,
   });
@@ -113,7 +109,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   });
 
   @override
-  Future<PlatformInt64> crateApiSimpleCreateBlock({
+  Future<PlatformInt64> crateApiBlocksCreateBlock({
     PlatformInt64? parentId,
     required String blockType,
     required String content,
@@ -138,20 +134,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_i_64,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiSimpleCreateBlockConstMeta,
+        constMeta: kCrateApiBlocksCreateBlockConstMeta,
         argValues: [parentId, blockType, content, position],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiSimpleCreateBlockConstMeta => const TaskConstMeta(
+  TaskConstMeta get kCrateApiBlocksCreateBlockConstMeta => const TaskConstMeta(
     debugName: "create_block",
     argNames: ["parentId", "blockType", "content", "position"],
   );
 
   @override
-  Future<void> crateApiSimpleDeleteBlock({required PlatformInt64 id}) {
+  Future<void> crateApiBlocksDeleteBlock({required PlatformInt64 id}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -168,14 +164,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_unit,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiSimpleDeleteBlockConstMeta,
+        constMeta: kCrateApiBlocksDeleteBlockConstMeta,
         argValues: [id],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiSimpleDeleteBlockConstMeta =>
+  TaskConstMeta get kCrateApiBlocksDeleteBlockConstMeta =>
       const TaskConstMeta(debugName: "delete_block", argNames: ["id"]);
 
   @override
@@ -206,7 +202,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "init_app", argNames: []);
 
   @override
-  Future<List<Block>> crateApiSimpleListChildren({PlatformInt64? parentId}) {
+  Future<List<Block>> crateApiBlocksListChildren({PlatformInt64? parentId}) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -223,62 +219,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_list_block,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiSimpleListChildrenConstMeta,
+        constMeta: kCrateApiBlocksListChildrenConstMeta,
         argValues: [parentId],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiSimpleListChildrenConstMeta =>
+  TaskConstMeta get kCrateApiBlocksListChildrenConstMeta =>
       const TaskConstMeta(debugName: "list_children", argNames: ["parentId"]);
 
   @override
-  String crateApiSimpleRawMaterialsDemo() {
-    return handler.executeSync(
-      SyncTask(
-        callFfi: () {
-          final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
-        },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiSimpleRawMaterialsDemoConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiSimpleRawMaterialsDemoConstMeta =>
-      const TaskConstMeta(debugName: "raw_materials_demo", argNames: []);
-
-  @override
-  String crateApiSimpleSchemaDemo() {
-    return handler.executeSync(
-      SyncTask(
-        callFfi: () {
-          final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6)!;
-        },
-        codec: SseCodec(
-          decodeSuccessData: sse_decode_String,
-          decodeErrorData: null,
-        ),
-        constMeta: kCrateApiSimpleSchemaDemoConstMeta,
-        argValues: [],
-        apiImpl: this,
-      ),
-    );
-  }
-
-  TaskConstMeta get kCrateApiSimpleSchemaDemoConstMeta =>
-      const TaskConstMeta(debugName: "schema_demo", argNames: []);
-
-  @override
-  Future<void> crateApiSimpleUpdateBlock({
+  Future<void> crateApiBlocksUpdateBlock({
     required PlatformInt64 id,
     required String content,
   }) {
@@ -291,7 +243,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 7,
+            funcId: 5,
             port: port_,
           );
         },
@@ -299,14 +251,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_unit,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiSimpleUpdateBlockConstMeta,
+        constMeta: kCrateApiBlocksUpdateBlockConstMeta,
         argValues: [id, content],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiSimpleUpdateBlockConstMeta => const TaskConstMeta(
+  TaskConstMeta get kCrateApiBlocksUpdateBlockConstMeta => const TaskConstMeta(
     debugName: "update_block",
     argNames: ["id", "content"],
   );

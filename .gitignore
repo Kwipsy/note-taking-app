@@ -164,3 +164,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# SQlite databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

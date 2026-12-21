@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:my_app/src/rust/api/simple.dart';
+import 'package:my_app/src/rust/api/blocks.dart';
 import 'package:my_app/src/rust/frb_generated.dart';
 
 Future<void> main() async {

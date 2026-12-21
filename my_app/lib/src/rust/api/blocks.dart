@@ -7,22 +7,17 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `add_block`, `add_edge`, `err`, `open_db`, `raw_materials`, `run_raw_materials_demo`, `run_schema_demo`
-
-String schemaDemo() => RustLib.instance.api.crateApiSimpleSchemaDemo();
-
-String rawMaterialsDemo() =>
-    RustLib.instance.api.crateApiSimpleRawMaterialsDemo();
+// These functions are ignored because they are not marked as `pub`: `err`
 
 Future<List<Block>> listChildren({PlatformInt64? parentId}) =>
-    RustLib.instance.api.crateApiSimpleListChildren(parentId: parentId);
+    RustLib.instance.api.crateApiBlocksListChildren(parentId: parentId);
 
 Future<PlatformInt64> createBlock({
   PlatformInt64? parentId,
   required String blockType,
   required String content,
   required PlatformInt64 position,
-}) => RustLib.instance.api.crateApiSimpleCreateBlock(
+}) => RustLib.instance.api.crateApiBlocksCreateBlock(
   parentId: parentId,
   blockType: blockType,
   content: content,
@@ -32,10 +27,10 @@ Future<PlatformInt64> createBlock({
 Future<void> updateBlock({
   required PlatformInt64 id,
   required String content,
-}) => RustLib.instance.api.crateApiSimpleUpdateBlock(id: id, content: content);
+}) => RustLib.instance.api.crateApiBlocksUpdateBlock(id: id, content: content);
 
 Future<void> deleteBlock({required PlatformInt64 id}) =>
-    RustLib.instance.api.crateApiSimpleDeleteBlock(id: id);
+    RustLib.instance.api.crateApiBlocksDeleteBlock(id: id);
 
 class Block {
   final PlatformInt64 id;

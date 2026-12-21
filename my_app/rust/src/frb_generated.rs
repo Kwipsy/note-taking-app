@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1367662324;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1995751012;
 
 // Section: executor
 
@@ -47,7 +47,7 @@ flutter_rust_bridge::frb_generated_default_handler!();
 
 // Section: wire_funcs
 
-fn wire__crate__api__simple__create_block_impl(
+fn wire__crate__api__blocks__create_block_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -76,7 +76,7 @@ fn wire__crate__api__simple__create_block_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::simple::create_block(
+                    let output_ok = crate::api::blocks::create_block(
                         api_parent_id,
                         api_block_type,
                         api_content,
@@ -88,7 +88,7 @@ fn wire__crate__api__simple__create_block_impl(
         },
     )
 }
-fn wire__crate__api__simple__delete_block_impl(
+fn wire__crate__api__blocks__delete_block_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -114,7 +114,7 @@ fn wire__crate__api__simple__delete_block_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::simple::delete_block(api_id)?;
+                    let output_ok = crate::api::blocks::delete_block(api_id)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -155,7 +155,7 @@ fn wire__crate__api__simple__init_app_impl(
         },
     )
 }
-fn wire__crate__api__simple__list_children_impl(
+fn wire__crate__api__blocks__list_children_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -181,72 +181,14 @@ fn wire__crate__api__simple__list_children_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::simple::list_children(api_parent_id)?;
+                    let output_ok = crate::api::blocks::list_children(api_parent_id)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__simple__raw_materials_demo_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "raw_materials_demo",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok = Ok::<_, ()>(crate::api::simple::raw_materials_demo())?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__simple__schema_demo_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "schema_demo",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok = Ok::<_, ()>(crate::api::simple::schema_demo())?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__simple__update_block_impl(
+fn wire__crate__api__blocks__update_block_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -273,7 +215,7 @@ fn wire__crate__api__simple__update_block_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::simple::update_block(api_id, api_content)?;
+                    let output_ok = crate::api::blocks::update_block(api_id, api_content)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -291,7 +233,7 @@ impl SseDecode for String {
     }
 }
 
-impl SseDecode for crate::api::simple::Block {
+impl SseDecode for crate::api::blocks::Block {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_id = <i64>::sse_decode(deserializer);
@@ -299,7 +241,7 @@ impl SseDecode for crate::api::simple::Block {
         let mut var_position = <i64>::sse_decode(deserializer);
         let mut var_blockType = <String>::sse_decode(deserializer);
         let mut var_content = <String>::sse_decode(deserializer);
-        return crate::api::simple::Block {
+        return crate::api::blocks::Block {
             id: var_id,
             parent_id: var_parentId,
             position: var_position,
@@ -316,13 +258,13 @@ impl SseDecode for i64 {
     }
 }
 
-impl SseDecode for Vec<crate::api::simple::Block> {
+impl SseDecode for Vec<crate::api::blocks::Block> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut len_ = <i32>::sse_decode(deserializer);
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
-            ans_.push(<crate::api::simple::Block>::sse_decode(deserializer));
+            ans_.push(<crate::api::blocks::Block>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -386,11 +328,11 @@ fn pde_ffi_dispatcher_primary_impl(
 ) {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        1 => wire__crate__api__simple__create_block_impl(port, ptr, rust_vec_len, data_len),
-        2 => wire__crate__api__simple__delete_block_impl(port, ptr, rust_vec_len, data_len),
+        1 => wire__crate__api__blocks__create_block_impl(port, ptr, rust_vec_len, data_len),
+        2 => wire__crate__api__blocks__delete_block_impl(port, ptr, rust_vec_len, data_len),
         3 => wire__crate__api__simple__init_app_impl(port, ptr, rust_vec_len, data_len),
-        4 => wire__crate__api__simple__list_children_impl(port, ptr, rust_vec_len, data_len),
-        7 => wire__crate__api__simple__update_block_impl(port, ptr, rust_vec_len, data_len),
+        4 => wire__crate__api__blocks__list_children_impl(port, ptr, rust_vec_len, data_len),
+        5 => wire__crate__api__blocks__update_block_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -403,8 +345,6 @@ fn pde_ffi_dispatcher_sync_impl(
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        5 => wire__crate__api__simple__raw_materials_demo_impl(ptr, rust_vec_len, data_len),
-        6 => wire__crate__api__simple__schema_demo_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -412,7 +352,7 @@ fn pde_ffi_dispatcher_sync_impl(
 // Section: rust2dart
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::simple::Block {
+impl flutter_rust_bridge::IntoDart for crate::api::blocks::Block {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.id.into_into_dart().into_dart(),
@@ -424,9 +364,9 @@ impl flutter_rust_bridge::IntoDart for crate::api::simple::Block {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::simple::Block {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::simple::Block> for crate::api::simple::Block {
-    fn into_into_dart(self) -> crate::api::simple::Block {
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::blocks::Block {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::blocks::Block> for crate::api::blocks::Block {
+    fn into_into_dart(self) -> crate::api::blocks::Block {
         self
     }
 }
@@ -438,7 +378,7 @@ impl SseEncode for String {
     }
 }
 
-impl SseEncode for crate::api::simple::Block {
+impl SseEncode for crate::api::blocks::Block {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i64>::sse_encode(self.id, serializer);
@@ -456,12 +396,12 @@ impl SseEncode for i64 {
     }
 }
 
-impl SseEncode for Vec<crate::api::simple::Block> {
+impl SseEncode for Vec<crate::api::blocks::Block> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
-            <crate::api::simple::Block>::sse_encode(item, serializer);
+            <crate::api::blocks::Block>::sse_encode(item, serializer);
         }
     }
 }
