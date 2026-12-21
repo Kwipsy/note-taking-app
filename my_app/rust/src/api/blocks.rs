@@ -7,6 +7,7 @@ pub struct Block {
     pub position: i64,
     pub block_type: String,
     pub content: String,
+    pub props: String,
 }
 
 // Small helper: turns a database error into plain text for Dart
@@ -19,7 +20,7 @@ pub fn list_children(parent_id: Option<i64>) -> Result<Vec<Block>, String> {
     let conn = open_db().map_err(err)?;
 
     let mut stmt = conn.prepare(
-        "SELECT id, parent_id, position, type, content
+        "SELECT id, parent_id, position, type, content, props
         FROM blocks
         WHERE parent_id IS ?1
         ORDER BY position, id"
@@ -32,6 +33,7 @@ pub fn list_children(parent_id: Option<i64>) -> Result<Vec<Block>, String> {
             position: row.get(2)?,
             block_type: row.get(3)?,
             content: row.get(4)?,
+            props: row.get(5)?
         })
     }).map_err(err)?;
 
@@ -88,5 +90,27 @@ pub fn delete_block(id: i64) -> Result<(), String> {
 
     conn.execute("DELETE FROM blocks WHERE id = ?1", [id])
         .map_err(err)?;
+    Ok(())
+}
+
+pub fn set_block_type(id: i64, block_type: String) -> Result<(), String> {
+    let conn = open_db().map_err(err)?;
+
+    conn.execute(
+        "UPDATE blocks SET type = ?1, updated_at = CURRENT_TIMESTAMP WHERE id = ?2",
+        rusqlite::params![block_type, id],
+    )
+    .map_err(err)?;
+    Ok(())
+}
+
+pub fn set_block_props(id: i64, props: String) -> Result<(), String> {
+    let conn = open_db().map_err(err)?;
+
+    conn.execute(
+        "UPDATE blocks SET props = ?1, updated_at CURRENT_TIMESTAMP WHERE id = ?2", 
+        rusqlite::params![props, id]
+    )
+    .map_err(err)?;
     Ok(())
 }
